@@ -1,0 +1,126 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tomasz Lemanek | Portfolio | Web Developer</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://kit.fontawesome.com/c077cc58e5.js" crossorigin="anonymous"></script>
+</head>
+<body>
+    <header>
+        <div class="photo"></div>
+        <h1>Tomasz Lemanek</h1>
+        <p>Web Developer</p>
+        <p>Passionate about technology and programming</p>
+        <div class="buttons">
+            <a href="#contact" class="btn">Contact for me</a>
+            <a href="#project" class="btn">Vist Projects</a>
+        </div>
+        <div class="social">
+            <div class="buttonsocial"><a href="https://instagram.com/lemek_1" target="_blank"><i class="fa-brands fa-instagram"></i></a></div>
+            <div class="buttonsocial"><a href="https://github.com/Lemek-dev" target="_blank"><i class="fa-brands fa-github"></i></a></div>
+    </header>
+
+    <section id="omnie">
+        <h1>About Me</h1>
+        <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Magnam molestias quibusdam voluptatem sed corrupti a eligendi sit eos distinctio error ducimus sunt amet veritatis at, natus nulla accusamus consectetur velit.</p>
+    </section>
+
+    <section id="languages">
+        <h1>Technology Stack</h1>
+        <h2>This is my programming experience</h2>
+        <div class="lan-contener">
+            <div class="language">
+                <h1><i class="fa-solid fa-code"></i>Frontend</h1>
+                <p>HTML, CSS, JavaScript</p>
+            </div>
+            <div class="language">
+                <h1><i class="fa-solid fa-server"></i>Backend</h1>
+                <p>Node.js, Python, Lua</p>
+            </div>
+            <div class="language">
+                <h1><i class="fa-solid fa-database"></i>Database</h1>
+                <p>MySQL, MariaDB</p>
+            </div>
+            <div class="language">
+                <h1><i class="fa-solid fa-tools"></i>Tools</h1>
+                <p>Git, Docker</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="project">
+        <h1>Projects</h1>
+        <div class="project-contener">
+            <div class="project">
+                <h1>Project One</h1>
+                <p>wpadłem sam na desing i zrobienie strony.</p>
+                <a href="project/index.html" target="_blank"><button>View Project</button></a>
+            </div>
+            <div class="project">
+                <h1>Project Two</h1>
+                <p>Lorem, ipsum dolor sit amet consectetur adipisicing elit. Rem rerum omnis quasi doloremque. Consequuntur modi quod porro cum deserunt ex obcaecati facilis, nobis aperiam nulla, quis ipsa nihil asperiores dolores.</p>
+            </div>
+            <div class="project">
+                <h1>Project Three</h1>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Aliquid, dignissimos! Ipsa est vero voluptatum inventore commodi, corporis deserunt dolore facere corrupti eius, unde, sint maxime? Amet nisi aperiam veniam veritatis?
+                </p>
+            </div>
+            <div class="project">
+                <h1>Project Four</h1>
+                <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Porro, voluptatibus aspernatur quasi voluptates praesentium atque dolores illo amet aliquam unde dicta. Magni dolores itaque eius consectetur facere, doloribus at repudiandae?</p>
+            </div>
+        </div>
+    </section>
+
+<section id="contact">
+    <h1>Contact Me</h1>
+
+    <form class="boxcontatk" id="contactForm">
+        <input type="text" name="name" placeholder="Your Name" required>
+        <input type="email" name="email" placeholder="Your Email" required>
+        <textarea name="message" placeholder="Your Message" required></textarea>
+        <button type="submit">Send Message</button>
+        <p id="formStatus"></p>
+    </form>
+</section>
+
+    <footer>
+        <p>&copy; 2026 Tomasz Lemanek. All rights reserved.</p>
+    </footer>
+
+</body>
+
+<script>
+const form = document.getElementById("contactForm");
+const status = document.getElementById("formStatus");
+
+form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+
+    const data = new FormData(form);
+
+    try {
+        const response = await fetch("https://formspree.io/f/xaqbdgaz", {
+            method: "POST",
+            body: data,
+            headers: {
+                'Accept': 'application/json'
+            }
+        });
+
+        if (response.ok) {
+            status.textContent = "Message sent successfully ?";
+            form.reset();
+        } else {
+            status.textContent = "Something went wrong ?";
+        }
+    } catch (error) {
+        status.textContent = "Connection error ?";
+    }
+});
+</script>
+
+
+</html>
